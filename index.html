@@ -18,7 +18,7 @@
 <main>
 <section class="hero"><div><div class="eyebrow">Your fragrance journey starts here</div><h1>Find the scent<br>that <em>defines you.</em></h1><p>Explore fragrance profiles, discover your next signature scent, compare what matters, and keep your collection in one place.</p><div class="actions"><a class="btn" href="?page=colognes">Explore fragrances</a><a class="btn secondary" href="?page=finder">Find my scent</a></div></div><div class="hero-art"><div class="halo"></div><div class="bottle"><div class="cap"></div><small>COLOGNE</small><strong>CENTRAL</strong><span>EAU DE PARFUM</span></div></div></section>
 <section class="section" id="home-featured"><div class="sectionhead"><div><div class="eyebrow">Explore the collection</div><h2>Featured Fragrance Photos</h2></div><p>Take a look at bottles from the Cologne Central library.</p></div><div class="grid" id="homeFeatured"></div></section>
-<section class="section" id="new-arrivals"><div class="sectionhead"><div><div class="eyebrow">Just added</div><h2>New & Coming Fragrances</h2></div><button class="toggle-btn" aria-expanded="true" onclick="toggleSection('newArrivalsWrap',this)">Hide fragrances −</button></div><div class="section-content" id="newArrivalsWrap"><p style="color:#aaa;font-size:13px;margin-top:-12px;margin-bottom:22px">Recently added fragrances in the Cologne Central library.</p><div class="grid" id="newArrivals"></div></div></section>
+<section class="section" id="new-arrivals"><div class="sectionhead"><div><div class="eyebrow">Just added</div><h2>New & Coming Fragrances</h2></div><button class="toggle-btn" aria-expanded="true" onclick="toggleSection('newArrivalsWrap',this)">Hide fragrances −</button></div><div class="section-content" id="newArrivalsWrap"><p style="color:#aaa;font-size:13px;margin-top:-12px;margin-bottom:8px">A fresh batch rotates in every 24 hours.</p><p id="newArrivalsCountdown" style="color:var(--gold);font-size:12px;margin:0 0 22px;letter-spacing:.04em">Next batch loading...</p><div class="grid" id="newArrivals"></div></div></section>
 <section class="section" id="library"><div class="sectionhead"><div><div class="eyebrow">The fragrance library</div><h2>Cologne Library</h2></div><p>Browse by scent family and discover your next favorite.</p></div><button class="toggle-btn" aria-expanded="true" onclick="toggleSection('mainFragrancesWrap',this)">Hide fragrances −</button><div class="section-content" id="mainFragrancesWrap"><input class="search" id="search" placeholder="Search fragrance, brand, or notes..." oninput="renderProducts()" style="width:100%;margin:15px 0"><div class="filters" id="filters"><button class="chip active" data-filter="All">All scents</button><button class="chip" data-filter="Woody">Woody</button><button class="chip" data-filter="Fresh">Fresh</button><button class="chip" data-filter="Spicy">Spicy</button><button class="chip" data-filter="Amber">Amber</button><button class="chip" data-filter="Sweet">Sweet</button></div><div class="grid" id="products"></div></div></section>
 <section class="section" id="perfumes"><div class="sectionhead"><div><div class="eyebrow">Separate fragrance catalog</div><h2>Perfume Library</h2></div><p>21 perfumes · separate from the Cologne Library</p></div><input class="search" id="perfumeSearch" placeholder="Search perfume or brand..." oninput="renderPerfumes()" style="width:100%;margin:0 0 15px"><div class="filters" id="perfumeFilters"><button class="chip active" data-perfume-filter="All">All perfumes</button><button class="chip" data-perfume-filter="Floral">Floral</button><button class="chip" data-perfume-filter="Sweet">Sweet</button><button class="chip" data-perfume-filter="Fresh">Fresh</button><button class="chip" data-perfume-filter="Fruity">Fruity</button><button class="chip" data-perfume-filter="Citrus">Citrus</button></div><div class="grid" id="perfumeProducts"></div></section>
 <section class="featureband" id="radar"><div><div class="eyebrow">Fragrance Radar</div><h2>Keep your nose on what's next.</h2><p>A home for trending scents, new releases, and fragrances worth discovering. This starter version includes a curated sample shelf; live trend and release data can be connected in a future update.</p></div><a class="btn secondary" href="?page=colognes">Browse the library</a></section>
@@ -193,7 +193,37 @@ function initBreakdown(){const s=document.getElementById("breakdownFragrance");c
 const saved=readCCStorage("ccSaved",[]);
 function bottle(f){const key=encodeURIComponent(fragranceKey(f));return `<div class="product-art"><img class="product-photo" src="${f.image}" alt="${escapeHtml(f.brand+" "+f.name)} fragrance bottle" loading="eager" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="mini-bottle"><b>CC</b><small>FRAGRANCE</small></div><div class="share-actions"><button class="share-action" data-key="${key}" onclick="openFragrance(decodeURIComponent(this.dataset.key))">View</button><button class="share-action" data-key="${key}" onclick="shareFragrance(this.dataset.key)">Share</button></div></div>`}
 function renderHomeFeatured(){const picks=fragrances.filter(f=>f.image&&f.image.trim()).slice(-4).reverse();document.getElementById("homeFeatured").innerHTML=picks.map(f=>`<article class="card">${bottle(f)}<div class="cardbody"><div class="brandname">${f.brand} · ${f.family}</div><h3>${f.name}</h3><div class="notes">${f.notes}</div></div></article>`).join("");}
-function renderNewArrivals(){const picks=fragrances.slice(-10);document.getElementById("newArrivals").innerHTML=picks.map(f=>`<article class="card">${bottle(f)}<div class="cardbody"><div class="brandname">${f.brand} · ${f.family}</div><h3>${f.name}</h3><div class="notes">${f.notes}</div><div class="cardbuttons"><button class="smallbtn" onclick="saveItem('${f.name}')">＋ Save to collection</button></div></div></article>`).join("");}
+const NEW_ARRIVALS_EPOCH=Date.UTC(2026,11,25,0,0,0);
+const NEW_ARRIVALS_BATCH_SIZE=10;
+function getNewArrivalsBatch(){
+ const totalBatches=Math.max(1,Math.ceil(fragrances.length/NEW_ARRIVALS_BATCH_SIZE));
+ const elapsed=Math.max(0,Date.now()-NEW_ARRIVALS_EPOCH);
+ const batchIndex=Math.floor(elapsed/86400000)%totalBatches;
+ const end=fragrances.length-batchIndex*NEW_ARRIVALS_BATCH_SIZE;
+ return fragrances.slice(Math.max(0,end-NEW_ARRIVALS_BATCH_SIZE),end).reverse();
+}
+function renderNewArrivals(){
+ const picks=getNewArrivalsBatch();
+ const target=document.getElementById("newArrivals");
+ if(!target)return;
+ target.innerHTML=picks.map(f=>`<article class="card">${bottle(f)}<div class="cardbody"><div class="brandname">${f.brand} · ${f.family}</div><h3>${f.name}</h3><div class="notes">${f.notes}</div><div class="cardbuttons"><button class="smallbtn" onclick="saveItem('${f.name}')">＋ Save to collection</button></div></div></article>`).join("");
+ updateNewArrivalsCountdown();
+}
+function updateNewArrivalsCountdown(){
+ const el=document.getElementById("newArrivalsCountdown");
+ if(!el)return;
+ const next=NEW_ARRIVALS_EPOCH+(Math.floor(Math.max(0,Date.now()-NEW_ARRIVALS_EPOCH)/86400000)+1)*86400000;
+ const remaining=Math.max(0,next-Date.now());
+ const hours=Math.floor(remaining/3600000);
+ const minutes=Math.floor((remaining%3600000)/60000);
+ el.textContent="NEXT BATCH IN "+hours+"H "+minutes+"M";
+}
+setInterval(()=>{
+ const previous=Math.floor(Math.max(0,Date.now()-NEW_ARRIVALS_EPOCH)/86400000);
+ updateNewArrivalsCountdown();
+ const current=Math.floor(Math.max(0,Date.now()-NEW_ARRIVALS_EPOCH)/86400000);
+ if(current!==previous)renderNewArrivals();
+},60000);
 let activePerfume="All";
 function renderPerfumes(){
  const q=(document.getElementById("perfumeSearch")?.value||"").toLowerCase();
