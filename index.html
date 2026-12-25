@@ -456,7 +456,10 @@ if(contactForm){
  });
 }
 
-function toggleNavigationMenu(force){const nav=document.getElementById("navlinks"),button=document.getElementById("menuButton");if(!nav||!button)return;const open=typeof force==="boolean"?force:!nav.classList.contains("open");nav.classList.toggle("open",open);button.setAttribute("aria-expanded",String(open));}\ndocument.addEventListener("keydown",event=>{if(event.key==="Escape")toggleNavigationMenu(false)});\ndocument.addEventListener("click",event=>{const nav=document.getElementById("navlinks"),button=document.getElementById("menuButton");if(nav&&button&&!nav.contains(event.target)&&!button.contains(event.target))toggleNavigationMenu(false)});\n/* Separate page navigation with page-specific introductions, titles and active navigation. */
+function toggleNavigationMenu(force){const nav=document.getElementById("navlinks"),button=document.getElementById("menuButton");if(!nav||!button)return;const open=typeof force==="boolean"?force:!nav.classList.contains("open");nav.classList.toggle("open",open);button.setAttribute("aria-expanded",String(open));}
+document.addEventListener("keydown",event=>{if(event.key==="Escape")toggleNavigationMenu(false)});
+document.addEventListener("click",event=>{const nav=document.getElementById("navlinks"),button=document.getElementById("menuButton");if(nav&&button&&!nav.contains(event.target)&&!button.contains(event.target))toggleNavigationMenu(false)});
+/* Separate page navigation with page-specific introductions, titles and active navigation. */
 (function(){
  const pageMap={home:[".hero","#home-featured"],about:["#about"],contact:["#contact"],colognes:["#library"],perfumes:["#perfumes"],fresh:["#fresh"],new:["#new-arrivals"],"price-watch":["#price-watch"],"season-guide":["#season-guide"],radar:["#radar"],breakdown:["#breakdown"],finder:["#finder"],studio:["#studio"],collection:["#collection"],community:["#community"]};
  const content={
