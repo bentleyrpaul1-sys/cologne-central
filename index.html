@@ -247,6 +247,11 @@ function initBreakdown(){const s=document.getElementById("breakdownFragrance");c
 const saved=readCCStorage("ccSaved",[]);
 function bottle(f){const key=encodeURIComponent(fragranceKey(f));return `<div class="product-art"><img class="product-photo" src="${f.image}" alt="${escapeHtml(f.brand+" "+f.name)} fragrance bottle" loading="eager" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="mini-bottle"><b>CC</b><small>FRAGRANCE</small></div><div class="share-actions"><button class="share-action" data-key="${key}" onclick="openFragrance(decodeURIComponent(this.dataset.key))">View</button><button class="share-action" data-key="${key}" onclick="shareFragrance(this.dataset.key)">Share</button></div></div>`}
 function renderHomeFeatured(){const picks=fragrances.filter(f=>f.image&&f.image.trim()).slice(-4).reverse();document.getElementById("homeFeatured").innerHTML=picks.map(f=>`<article class="card">${bottle(f)}<div class="cardbody"><div class="brandname">${f.brand} · ${f.family}</div><h3>${f.name}</h3><div class="notes">${f.notes}</div></div></article>`).join("");}
+function renderCommunitySpotlight(){
+ const el=document.getElementById("communitySpotlight");if(!el)return;
+ const picks=[fragrances.find(f=>f.name==="MYSLF Le Parfum"),fragrances.find(f=>f.name==="Oud Wood"),perfumes.find(f=>f.name==="Goddess Eau de Parfum")].filter(Boolean);
+ el.innerHTML=picks.map((f,i)=>'<a href="?page='+(i===2?'perfumes':'colognes')+'"><img src="'+escapeHtml(f.image)+'" alt="'+escapeHtml(f.brand+' '+f.name)+' bottle" loading="lazy"><b>'+escapeHtml(f.name)+'</b><span>'+escapeHtml(f.brand)+'</span></a>').join("");
+}
 const NEW_ARRIVALS_EPOCH=Date.UTC(2026,11,25,0,0,0);
 const NEW_ARRIVALS_BATCH_SIZE=10;
 function getNewArrivalsBatch(){
@@ -377,6 +382,7 @@ function safeCCInit(label,fn){try{fn()}catch(error){console.error("Cologne Centr
 safeCCInit("scent breakdown",initBreakdown);
 safeCCInit("price watch",initPriceWatch);
 safeCCInit("featured fragrances",renderHomeFeatured);
+safeCCInit("community spotlight",renderCommunitySpotlight);
 safeCCInit("new arrivals",renderNewArrivals);
 safeCCInit("fragrance library",renderProducts);
 safeCCInit("perfume library",renderPerfumes);
