@@ -218,11 +218,11 @@ function updateNewArrivalsCountdown(){
  const minutes=Math.floor((remaining%3600000)/60000);
  el.textContent="NEXT BATCH IN "+hours+"H "+minutes+"M";
 }
+let newArrivalsDay=Math.floor(Math.max(0,Date.now()-NEW_ARRIVALS_EPOCH)/86400000);
 setInterval(()=>{
- const previous=Math.floor(Math.max(0,Date.now()-NEW_ARRIVALS_EPOCH)/86400000);
  updateNewArrivalsCountdown();
  const current=Math.floor(Math.max(0,Date.now()-NEW_ARRIVALS_EPOCH)/86400000);
- if(current!==previous)renderNewArrivals();
+ if(current!==newArrivalsDay){newArrivalsDay=current;renderNewArrivals();}
 },60000);
 let activePerfume="All";
 function renderPerfumes(){
