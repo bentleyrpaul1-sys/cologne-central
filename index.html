@@ -28,7 +28,75 @@
 .contact-form textarea{resize:vertical;min-height:150px;line-height:1.6}
 .contact-note,.contact-status{font-size:12px;line-height:1.7;color:#a99e8c;margin:5px 0}
 .contact-submit{justify-self:start;opacity:1;cursor:pointer}.contact-submit:hover{filter:brightness(1.08)}.contact-submit:disabled{opacity:.65;cursor:wait}
-.contact-status{color:#d9bd89;margin-top:0}</style>
+.contact-status{color:#d9bd89;margin-top:0}
+/* Cologne Central mobile-first polish: desktop rules remain unchanged. */
+@media (max-width: 640px) {
+  html, body { max-width:100%; overflow-x:hidden; }
+  .topbar {
+    min-height:28px; height:auto; padding:7px 10px;
+    font-size:9px; letter-spacing:1.25px; text-align:center;
+  }
+  .nav {
+    height:64px; min-height:64px; padding:0 5%;
+    gap:10px; padding-top:env(safe-area-inset-top, 0px);
+  }
+  .brand { font-size:17px; letter-spacing:1.25px; white-space:nowrap; }
+  .menu {
+    min-height:44px; padding:10px 13px; flex-shrink:0;
+    font-size:11px; border-radius:3px;
+  }
+  .navlinks {
+    left:4%; right:4%; width:auto;
+    max-height:calc(100dvh - 82px);
+    padding:8px 15px; border-radius:0 0 8px 8px;
+    overscroll-behavior:contain;
+  }
+  .navlinks a { min-height:46px; display:flex; align-items:center; padding:12px 5px; font-size:14px; }
+  .hero {
+    min-height:0; grid-template-columns:minmax(0,1fr);
+    gap:4px; padding:42px 6% 24px;
+    background:radial-gradient(ellipse at 70% 75%,#382918 0,#17120d 28%,#090909 72%);
+  }
+  .hero h1 { font-size:clamp(39px,11vw,54px); line-height:1.02; margin:15px 0; }
+  .hero p { font-size:14px; line-height:1.7; }
+  .actions { gap:9px; margin-top:21px; }
+  .actions .btn { flex:1 1 145px; min-height:46px; display:flex; align-items:center; justify-content:center; text-align:center; padding:12px 10px; }
+  .hero-art { height:205px; margin-top:8px; }
+  .halo { width:205px; height:205px; }
+  .bottle { width:112px; height:174px; }
+  .cap { width:49px; height:31px; top:-31px; }
+  .bottle strong { font-size:18px; }
+  .section { padding:40px 5%; }
+  .sectionhead { display:block; margin-bottom:20px; }
+  .sectionhead p { margin:9px 0 0; line-height:1.6; }
+  .section h2 { font-size:30px; line-height:1.12; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .card { min-width:0; }
+  .product-art { height:clamp(125px,39vw,165px); }
+  .product-photo { padding:8px; }
+  .cardbody { padding:10px; }
+  .card h3 { font-size:16px; line-height:1.2; overflow-wrap:anywhere; }
+  .notes { font-size:10px; min-height:0; }
+  .meta { gap:5px; font-size:10px; flex-wrap:wrap; }
+  .cardbuttons { flex-wrap:wrap; gap:6px; }
+  .smallbtn { min-height:38px; font-size:10px; }
+  .filters { gap:7px; }
+  .chip { min-height:38px; padding:9px 11px; }
+  .search, input, select, textarea { max-width:100%; }
+  .featureband { margin:4px 5% 35px; padding:23px 19px; }
+  .featureband h2 { font-size:26px; }
+  .footer { padding:24px 5%; flex-direction:column; }
+}
+@media (max-width: 380px) {
+  .brand { font-size:15px; letter-spacing:1px; }
+  .menu { padding:9px 10px; }
+  .hero h1 { font-size:38px; }
+  .grid { gap:8px; }
+  .cardbody { padding:8px; }
+  .card h3 { font-size:15px; }
+}
+
+</style>
 </head>
 <body>
 <div class="topbar">THE FRAGRANCE HUB · DISCOVER · COMPARE · COLLECT · CONNECT</div>
