@@ -299,5 +299,21 @@ safeCCInit("perfume library",renderPerfumes);
 safeCCInit("saved collection",renderSaved);
 safeCCInit("collection value",initCollectionValue);
 safeCCInit("shared fragrance link",openSharedFragranceFromUrl);
+
+/* Separate page navigation: each header destination gets its own URL and focused page view. */
+(function(){
+  const pageMap={home:[".hero","#home-featured"],colognes:["#library"],perfumes:["#perfumes"],fresh:["#fresh"],new:["#new-arrivals"],"price-watch":["#price-watch"],"season-guide":["#season-guide"],radar:["#radar"],breakdown:["#breakdown"],finder:["#finder"],studio:["#studio"],collection:["#collection"]};
+  const requested=new URLSearchParams(location.search).get("page")||"home";
+  const page=pageMap[requested]?requested:"home";
+  document.querySelectorAll("main > section").forEach(section=>{
+    const visible=pageMap[page].some(selector=>section.matches(selector));
+    section.classList.toggle("page-hidden",!visible);
+  });
+  const names={home:"Home",colognes:"Cologne Library",perfumes:"Perfume Library",fresh:"Fresh Fragrances",new:"New & Coming","price-watch":"Price Watch","season-guide":"Season Guide",radar:"Fragrance Radar",breakdown:"Scent Breakdown",finder:"Scent Finder",studio:"Cologne Studio",collection:"My Collection"};
+  document.title=names[page]+" | Cologne Central";
+  const nav=document.getElementById("navlinks");
+  if(nav) nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+})();
+
 </script>
 </body></html>
