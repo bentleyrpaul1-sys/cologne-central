@@ -69,15 +69,18 @@
 <div class="contact-panel">
 <p class="contact-lead">Have a question, correction, or concern about an image or fragrance listing? Send a message to the Cologne Central team.</p>
 <form id="contactForm" class="contact-form">
+<input type="hidden" name="access_key" value="583721b8-4f95-433e-ba2f-2f64d827c375">
+<input type="hidden" name="from_name" value="Cologne Central Contact Form">
 <label for="contactEmail">Your reply email</label>
 <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
 <label for="contactSubject">Subject</label>
 <input id="contactSubject" name="subject" type="text" maxlength="120" placeholder="What is your message about?" required>
 <label for="contactComments">Comments</label>
 <textarea id="contactComments" name="comments" rows="7" maxlength="3000" placeholder="Write your message here..." required></textarea>
+<input type="checkbox" name="botcheck" class="hidden" style="display:none">
 <p class="contact-note">Please don't include passwords, payment details, or other sensitive information. Your email address is requested so the team can reply.</p>
-<button class="btn contact-submit" type="button" disabled aria-disabled="true">Message delivery coming soon</button>
-<p class="contact-status" role="status">This form is being set up. Messages cannot be sent yet.</p>
+<button class="btn contact-submit" type="submit">Send message</button>
+<p class="contact-status" id="contactStatus" role="status" aria-live="polite">Your message will be sent securely to the Cologne Central contact inbox.</p>
 </form>
 </div>
 </section>
@@ -428,6 +431,30 @@ safeCCInit("perfume library",renderPerfumes);
 safeCCInit("saved collection",renderSaved);
 safeCCInit("collection value",initCollectionValue);
 safeCCInit("shared fragrance link",openSharedFragranceFromUrl);
+
+const contactForm=document.getElementById("contactForm");
+if(contactForm){
+ contactForm.addEventListener("submit",async function(event){
+  event.preventDefault();
+  if(!contactForm.reportValidity())return;
+  const button=contactForm.querySelector('button[type="submit"]');
+  const status=document.getElementById("contactStatus");
+  const original=button.textContent;
+  button.disabled=true;button.textContent="Sending...";
+  status.textContent="Sending your message...";
+  try{
+   const response=await fetch("https://api.web3forms.com/submit",{method:"POST",body:new FormData(contactForm)});
+   const result=await response.json();
+   if(!response.ok||!result.success)throw new Error(result.message||"Message could not be sent. Please try again.");
+   contactForm.reset();
+   status.textContent="Thanks! Your message was sent successfully. Cologne Central can reply to the email address you provided.";
+  }catch(error){
+   status.textContent=error.message||"Something went wrong. Please try again in a moment.";
+  }finally{
+   button.disabled=false;button.textContent=original;
+  }
+ });
+}
 
 /* Separate page navigation with page-specific introductions, titles and active navigation. */
 (function(){
