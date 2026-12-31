@@ -8,6 +8,8 @@
 <meta name="description" content="Discover colognes and perfumes, explore fragrance notes, find seasonal scent ideas, compare fragrances, and create your own bottle concept with Cologne Central.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cologne Central">
+<link rel="canonical" href="https://www.cologne-central.com/">
+<meta property="og:url" content="https://www.cologne-central.com/">
 <meta property="og:title" content="Cologne Central — Discover Your Signature Scent">
 <meta property="og:description" content="Explore colognes and perfumes, discover scent profiles, and create your own fragrance concept.">
 <meta name="twitter:card" content="summary">
@@ -724,7 +726,10 @@ renderLibraryCounts();
  if(ogDescription)ogDescription.setAttribute("content",info[3]);
  let canonical=document.querySelector('link[rel="canonical"]');
  if(!canonical){canonical=document.createElement("link");canonical.rel="canonical";document.head.appendChild(canonical)}
- canonical.href=location.origin+location.pathname+(page==="home"?"":"?page="+encodeURIComponent(page));
+ canonical.href="https://www.cologne-central.com/"+(page==="home"?"":"?page="+encodeURIComponent(page));
+  const ogUrl=document.querySelector('meta[property="og:url"]');if(ogUrl)ogUrl.setAttribute("content",canonical.href);
+  let robotsMeta=document.querySelector('meta[name="robots"]');if(!robotsMeta){robotsMeta=document.createElement("meta");robotsMeta.name="robots";document.head.appendChild(robotsMeta)}
+  robotsMeta.content=["collection","studio","price-watch"].includes(page)?"noindex,follow":"index,follow";
  if(page!=="home"){
   const intro=document.createElement("div");intro.className="page-intro";
   intro.innerHTML='<div class="eyebrow">'+info[1]+'</div><h1>'+info[2]+'</h1><p>'+info[3]+'</p>';
