@@ -1,7 +1,9 @@
 const FEEDS = [
   "https://news.google.com/rss/search?q=perfume+fragrance+launch+OR+new+cologne+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen",
   "https://news.google.com/rss/search?q=fragrance+industry+perfume+brand+news+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen",
-  "https://news.google.com/rss/search?q=discontinued+fragrance+perfume+cologne+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen"
+  "https://news.google.com/rss/search?q=discontinued+fragrance+perfume+cologne+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen",
+  "https://news.google.com/rss/search?q=celebrity+fragrance+perfume+launch+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen",
+  "https://news.google.com/rss/search?q=upcoming+perfume+cologne+fragrance+announcement+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen"
 ];
 const WINDOW_MS = 48 * 60 * 60 * 1000;
 const decode = value => String(value || "")
@@ -31,7 +33,13 @@ export async function onRequestGet() {
       const link = tag(item, "link");
       if (!title || !link || !Number.isFinite(published) || now - published > WINDOW_MS || published > now + 5 * 60 * 1000) continue;
       const source = tag(item, "source") || "Google News";
-      items.push({ title, link, source, publishedAt: new Date(published).toISOString() });
+      const text = (title + " " + source).toLowerCase();
+      let category = "industry";
+      if (/discontinu|withdraw|retir(ed|ing)|no longer available/.test(text)) category = "discontinued";
+      else if (/celebrity|singer|actor|actress|influencer|star[- ]backed/.test(text)) category = "celebrity";
+      else if (/upcoming|coming soon|preview|teaser|set to launch|will launch|expected to launch/.test(text)) category = "upcoming";
+      else if (/launch|new fragrance|new perfume|new cologne|debut|release|introduc/.test(text)) category = "new";
+      items.push({ title, link, source, category, publishedAt: new Date(published).toISOString() });
     }
   }
   const unique = [...new Map(items.map(item => [item.title.toLowerCase(), item])).values()]
