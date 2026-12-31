@@ -181,7 +181,56 @@
 .library-stat-foot b{color:#d7bd8b;font-size:10px;letter-spacing:.3px;font-weight:500;white-space:nowrap}
 @media(max-width:600px){.library-overview{margin:0 5% 8px;gap:9px}.library-stat{padding:15px 13px;gap:7px 8px}.library-stat>strong{font-size:31px}.library-stat-foot{display:grid;gap:5px;font-size:10px}.library-stat-foot b{font-size:9px}}
 .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}.brand-mark{width:43px;height:43px;display:block;flex:0 0 auto;filter:drop-shadow(0 0 12px #c7a56833)}.brand-wordmark{font-family:Georgia,serif;font-size:21px;letter-spacing:2px;white-space:nowrap}.brand-wordmark em{font-style:normal;color:var(--gold)}.footer-brand{display:inline-flex;align-items:center;gap:10px;color:#d9bd89;letter-spacing:1px}.footer-mark{width:32px;height:32px;display:block}.community-mark{border-color:#c7a568;box-shadow:0 0 55px #9b794922,inset 0 0 24px #c7a56818}.community-mark span{font-weight:400;letter-spacing:-4px;text-shadow:0 2px 14px #c7a56855}@media(max-width:640px){.brand{gap:8px}.brand-mark{width:36px;height:36px}.brand-wordmark{font-size:16px;letter-spacing:1.2px}}@media(max-width:380px){.brand-mark{width:32px;height:32px}.brand-wordmark{font-size:14px;letter-spacing:.8px}}
-.news-status{color:#bca77f;font-size:11px;letter-spacing:1px;margin:0 0 18px}.news-feed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.news-card{display:flex;flex-direction:column;min-height:190px;padding:20px;background:linear-gradient(145deg,#191610,#0f0f0e);border:1px solid #3d3020;transition:border-color .2s,transform .2s}.news-card:hover{border-color:#b8955d;transform:translateY(-3px)}.news-card .news-source{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#c8a568}.news-card h3{font:20px/1.35 Georgia,serif;font-weight:400;color:#eee7db;margin:13px 0}.news-card .news-date{margin-top:auto;padding-top:12px;color:#928879;font-size:10px}.news-card a{color:#d6b77f;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-top:13px}.news-disclaimer{color:#827b70;font-size:10px;line-height:1.7;margin-top:20px}@media(max-width:850px){.news-feed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.news-feed-grid{grid-template-columns:1fr}.news-card{min-height:150px}}.news-filters{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 22px}.news-filter{appearance:none;border:1px solid #59462b;background:#12110f;color:#c9bda8;padding:10px 15px;border-radius:999px;font:inherit;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s,color .2s}.news-filter:hover,.news-filter.active{background:linear-gradient(135deg,#b18b52,#806039);border-color:#e0c18b;color:#100e0b}.news-filter:focus-visible{outline:2px solid #e0c18b;outline-offset:3px}.news-card .news-category{align-self:flex-start;margin-top:12px;border:1px solid #5d492d;color:#c7a36a;padding:4px 8px;font-size:8px;letter-spacing:1.4px;text-transform:uppercase}</style>
+.news-status{color:#bca77f;font-size:11px;letter-spacing:1px;margin:0 0 18px}.news-feed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.news-card{display:flex;flex-direction:column;min-height:190px;padding:20px;background:linear-gradient(145deg,#191610,#0f0f0e);border:1px solid #3d3020;transition:border-color .2s,transform .2s}.news-card:hover{border-color:#b8955d;transform:translateY(-3px)}.news-card .news-source{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#c8a568}.news-card h3{font:20px/1.35 Georgia,serif;font-weight:400;color:#eee7db;margin:13px 0}.news-card .news-date{margin-top:auto;padding-top:12px;color:#928879;font-size:10px}.news-card a{color:#d6b77f;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-top:13px}.news-disclaimer{color:#827b70;font-size:10px;line-height:1.7;margin-top:20px}@media(max-width:850px){.news-feed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.news-feed-grid{grid-template-columns:1fr}.news-card{min-height:150px}}.news-filters{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 22px}.news-filter{appearance:none;border:1px solid #59462b;background:#12110f;color:#c9bda8;padding:10px 15px;border-radius:999px;font:inherit;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s,color .2s}.news-filter:hover,.news-filter.active{background:linear-gradient(135deg,#b18b52,#806039);border-color:#e0c18b;color:#100e0b}.news-filter:focus-visible{outline:2px solid #e0c18b;outline-offset:3px}.news-card .news-category{align-self:flex-start;margin-top:12px;border:1px solid #5d492d;color:#c7a36a;padding:4px 8px;font-size:8px;letter-spacing:1.4px;text-transform:uppercase}
+/* Final mobile layout pass: consistent gutters, readable cards and comfortable touch targets. */
+@media (max-width: 640px) {
+  html, body { width:100%; max-width:100%; overflow-x:clip; }
+  .topbar { min-height:30px; padding:7px 12px; line-height:1.35; }
+  .nav { min-height:62px; height:62px; padding:0 16px; gap:12px; }
+  .brand { min-width:0; max-width:calc(100% - 104px); }
+  .menu { min-height:44px; padding:10px 12px; }
+  .navlinks { left:12px; right:12px; width:auto; max-height:calc(100dvh - 78px); padding:8px 14px; }
+  .hero { padding:38px 20px 26px; gap:8px; }
+  .hero h1 { margin:12px 0 14px; line-height:1.04; }
+  .hero p { margin:0; line-height:1.65; }
+  .hero-art { margin:4px 0 0; }
+  .section { padding:36px 16px; }
+  .sectionhead { margin-bottom:18px; }
+  .sectionhead p { line-height:1.6; }
+  .section h2 { margin-top:7px; line-height:1.12; }
+  .page-intro { padding:28px 16px 24px; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .card { min-width:0; overflow:hidden; }
+  .product-art { height:clamp(132px,38vw,170px); }
+  .cardbody { padding:11px 10px 13px; }
+  .card h3 { font-size:15px; line-height:1.25; margin:7px 0; }
+  .brandname { line-height:1.4; overflow-wrap:anywhere; }
+  .notes { line-height:1.45; overflow-wrap:anywhere; }
+  .cardbuttons { gap:7px; }
+  .cardbuttons > *, .smallbtn { min-height:40px; }
+  .filters { gap:8px; margin:14px 0; }
+  .chip { min-height:40px; padding:9px 12px; }
+  .featureband { margin:0 16px 28px; padding:20px 17px; }
+  .finder, .breakdown-panel, .price-watch, .studio-panel,
+  .compare-panel, .contact-panel, .legal-panel { padding:16px; }
+  .finderrow, .breakdown-select, .price-form, .studio-fields { gap:10px; }
+  .guide-grid, .community-grid, .awards-grid, .compare-results,
+  .finder-results, .watch-list, .studio-shelf { gap:12px; }
+  .footer { gap:14px; padding:22px 16px; }
+  .footer > * { min-width:0; }
+}
+@media (max-width: 380px) {
+  .nav { padding-left:12px; padding-right:12px; }
+  .brand { max-width:calc(100% - 96px); }
+  .hero { padding-left:16px; padding-right:16px; }
+  .section { padding-left:14px; padding-right:14px; }
+  .page-intro { padding-left:14px; padding-right:14px; }
+  .grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .product-art { height:170px; }
+  .cardbody { padding:12px; }
+  .card h3 { font-size:16px; }
+}
+</style>
 </head>
 <body>
 <div class="topbar">THE FRAGRANCE HUB · DISCOVER · COMPARE · COLLECT · CONNECT</div>
