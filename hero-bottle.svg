@@ -1,25 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 700" role="img" aria-labelledby="title desc">
-<title id="title">Cologne Central Eau de Parfum bottle</title>
-<desc id="desc">A luxury matte black fragrance bottle with a champagne gold cap, fine gold trim and Cologne Central lettering.</desc>
+<title id="title">Cologne Central signature CC bottle</title>
+<desc id="desc">A dramatic matte-black luxury fragrance bottle featuring a large raised champagne-gold interlocking CC monogram, gold medallion and matching gold cap.</desc>
 <defs>
- <linearGradient id="glass" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#080807"/><stop offset=".19" stop-color="#25231f"/><stop offset=".48" stop-color="#121211"/><stop offset=".78" stop-color="#080807"/><stop offset="1" stop-color="#30291f"/></linearGradient>
- <linearGradient id="gold" x1="0" x2="1"><stop stop-color="#72552c"/><stop offset=".22" stop-color="#d8bd87"/><stop offset=".5" stop-color="#f0d9a8"/><stop offset=".76" stop-color="#a27d47"/><stop offset="1" stop-color="#624723"/></linearGradient>
- <radialGradient id="shine"><stop stop-color="#c29a5d" stop-opacity=".25"/><stop offset="1" stop-color="#c29a5d" stop-opacity="0"/></radialGradient>
- <filter id="shadow" x="-50%" y="-40%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+ <linearGradient id="glass" x1="0" x2="1"><stop stop-color="#070706"/><stop offset=".16" stop-color="#292722"/><stop offset=".38" stop-color="#171613"/><stop offset=".7" stop-color="#090908"/><stop offset="1" stop-color="#33291c"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c2"/><stop offset=".2" stop-color="#d9b976"/><stop offset=".46" stop-color="#f4dca6"/><stop offset=".72" stop-color="#a87b3e"/><stop offset="1" stop-color="#62451f"/></linearGradient>
+ <linearGradient id="goldSide" x1="0" x2="1"><stop stop-color="#6f512a"/><stop offset=".5" stop-color="#f1d69d"/><stop offset="1" stop-color="#8b642f"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#d0a15c" stop-opacity=".42"/><stop offset=".55" stop-color="#936b39" stop-opacity=".16"/><stop offset="1" stop-color="#5b4020" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
+ <filter id="emboss" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/><feOffset in="blur" dx="2" dy="4" result="offset"/><feComposite in="offset" in2="SourceAlpha" operator="out" result="edge"/><feColorMatrix in="edge" type="matrix" values="0 0 0 0 0.02 0 0 0 0 0.01 0 0 0 0 0 0 0 0 .8 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<ellipse cx="260" cy="630" rx="160" ry="27" fill="#000" opacity=".7" filter="url(#shadow)"/>
-<ellipse cx="260" cy="330" rx="205" ry="260" fill="url(#shine)"/>
+<ellipse cx="260" cy="640" rx="170" ry="28" fill="#000" opacity=".75" filter="url(#shadow)"/>
+<ellipse cx="260" cy="335" rx="220" ry="280" fill="url(#aura)"/>
 <g transform="rotate(-4 260 350)">
- <rect x="191" y="48" width="138" height="112" rx="10" fill="url(#gold)" stroke="#5e482a" stroke-width="2"/>
- <path d="M205 58v91" stroke="#f4dfb4" stroke-opacity=".25" stroke-width="3"/>
- <rect x="116" y="142" width="288" height="470" rx="43" fill="url(#glass)" stroke="url(#gold)" stroke-width="4"/>
- <rect x="124" y="150" width="272" height="454" rx="36" fill="none" stroke="#f0d7a4" stroke-opacity=".12" stroke-width="1.5"/>
- <path d="M143 190 Q130 360 145 550" fill="none" stroke="#e5d4b2" stroke-opacity=".13" stroke-width="5"/>
- <path d="M380 185 Q394 370 380 550" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="8"/>
- <text x="260" y="342" fill="#d8bd88" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" letter-spacing="7">COLOGNE</text>
- <path d="M176 360h168" stroke="#b9965e" stroke-opacity=".55"/>
- <text x="260" y="407" fill="#f5f0e7" text-anchor="middle" font-family="Georgia,serif" font-size="42" letter-spacing="2">CENTRAL</text>
- <text x="260" y="443" fill="#c9bda8" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" letter-spacing="5">EAU DE PARFUM</text>
- <text x="260" y="565" fill="#9d865f" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" letter-spacing="4">THE SIGNATURE COLLECTION</text>
+ <rect x="184" y="42" width="152" height="119" rx="10" fill="url(#goldSide)" stroke="#5d4525" stroke-width="2"/>
+ <path d="M201 51v99M319 51v99" stroke="#fff1c8" stroke-opacity=".24" stroke-width="3"/>
+ <rect x="108" y="143" width="304" height="480" rx="46" fill="url(#glass)" stroke="url(#gold)" stroke-width="4"/>
+ <rect x="117" y="152" width="286" height="462" rx="38" fill="none" stroke="#f2d8a6" stroke-opacity=".19" stroke-width="1.5"/>
+ <path d="M137 192Q124 360 141 557" fill="none" stroke="#fff4d7" stroke-opacity=".12" stroke-width="5"/>
+ <path d="M388 185Q401 370 384 558" fill="none" stroke="#000" stroke-opacity=".7" stroke-width="9"/>
+ <!-- Signature CC medallion -->
+ <circle cx="260" cy="337" r="105" fill="#080807" stroke="url(#gold)" stroke-width="3.5"/>
+ <circle cx="260" cy="337" r="96" fill="none" stroke="#f5dba5" stroke-opacity=".48" stroke-width="1"/>
+ <circle cx="260" cy="337" r="87" fill="none" stroke="url(#gold)" stroke-opacity=".38" stroke-width="1.5"/>
+ <g fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round" filter="url(#emboss)">
+  <path d="M267 273C255 260 240 254 222 254C181 254 155 287 155 337C155 387 181 420 222 420C242 420 258 412 270 397"/>
+  <path d="M365 273C353 260 338 254 320 254C279 254 253 287 253 337C253 387 279 420 320 420C340 420 356 412 368 397"/>
+ </g>
+ <path d="M260 453v20" stroke="url(#gold)" stroke-width="1.5" opacity=".8"/>
+ <text x="260" y="502" fill="#e8d2a5" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" letter-spacing="6">COLOGNE</text>
+ <text x="260" y="542" fill="#fff7e8" text-anchor="middle" font-family="Georgia,serif" font-size="31" letter-spacing="2">CENTRAL</text>
+ <path d="M179 558h162" stroke="url(#gold)" stroke-width="1"/>
+ <text x="260" y="581" fill="#c9b894" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" letter-spacing="4">EAU DE PARFUM</text>
 </g>
 </svg>
